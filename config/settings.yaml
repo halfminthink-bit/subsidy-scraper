@@ -1,0 +1,60 @@
+# 基本設定
+project:
+  name: "補助金検索サイト"
+  version: "1.0.0"
+  phase: "Phase 1 - 東京都プロトタイプ"
+
+# スクレイピング設定
+scraping:
+  user_agent: "Mozilla/5.0 (compatible; SubsidyBot/1.0)"
+  delay_seconds: 1.5  # リクエスト間隔
+  timeout_seconds: 30
+  retry_count: 3
+  max_concurrent_requests: 3
+
+# LLM設定
+llm:
+  provider: "openai"
+  model: "gpt-4o-mini"
+  temperature: 0.7
+  max_tokens: 2000
+
+# WordPress設定（環境変数から読み込み）
+wordpress:
+  url: "${WP_URL}"
+  username: "${WP_USERNAME}"
+  app_password: "${WP_APP_PASSWORD}"
+  default_status: "publish"
+
+# データベース設定
+database:
+  type: "sqlite"
+  path: "data/subsidies.db"
+
+# ログ設定
+logging:
+  level: "INFO"
+  file: "logs/app.log"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# スクレイパー固有設定
+scrapers:
+  tokyo_kosha:
+    name: "東京都中小企業振興公社"
+    base_url: "https://www.tokyo-kosha.or.jp"
+    list_url: "https://www.tokyo-kosha.or.jp/support/josei/index.html"
+    region: "東京都"
+
+    # 金額抽出の正規表現パターン
+    amount_patterns:
+      - '(?P<amount>\d{1,3}(?:,\d{3})*)\s*万円'
+      - '(?P<amount>\d{1,3}(?:,\d{3})*)\s*千万円'
+      - '(?P<amount>\d+(?:\.\d+)?)\s*億円'
+      - '上限[：:\s]*(?P<amount>\d{1,3}(?:,\d{3})*)\s*万?円?'
+
+    # 補助率抽出の正規表現パターン
+    rate_patterns:
+      - '(?P<rate>\d+)/(?P<denom>\d+)\s*以内'
+      - '(?P<rate>\d+)%\s*以内'
+      - '(?P<rate>\d+(?:\.\d+)?)\s*%'
+      - '定額'

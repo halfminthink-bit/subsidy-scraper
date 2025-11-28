@@ -1,0 +1,300 @@
+# HTMLテンプレート定義
+
+# ステータスバッジ
+status_badge_template: |
+  <div class="status-badge status-{status_class}">
+    {status_text}
+  </div>
+
+status_class_mapping:
+  募集中: "success"
+  受付終了: "secondary"
+  募集前: "info"
+  不明: "warning"
+
+# 金額カード
+amount_card_template: |
+  <div class="amount-card">
+    <div class="amount-label">補助上限額</div>
+    <div class="amount-value">
+      {amount_max_formatted}<span class="amount-unit">円</span>
+    </div>
+    <div class="rate-info">
+      補助率: <strong>{subsidy_rate_text}</strong>
+    </div>
+  </div>
+
+# スペック表
+spec_table_template: |
+  <table class="spec-table">
+    <tbody>
+      {table_rows}
+    </tbody>
+  </table>
+
+spec_table_row_template: |
+  <tr>
+    <th>{label}</th>
+    <td>{value}</td>
+  </tr>
+
+# スペック表のラベル定義
+spec_labels:
+  region: "対象地域"
+  source_org: "実施機関"
+  category: "カテゴリ"
+  target_industries: "対象業種"
+  target_entity_types: "対象者"
+  target_purposes: "対象目的"
+  deadline: "申請締切"
+  application_period: "申請期間"
+  contact_dept: "担当部署"
+  contact_tel: "電話番号"
+
+# 申請要件リスト
+requirements_list_template: |
+  <div class="requirements-section">
+    <h2>主な申請要件</h2>
+    <ul class="requirements-list">
+      {requirement_items}
+    </ul>
+  </div>
+
+requirement_item_template: |
+  <li>{requirement_text}</li>
+
+# CTAボックス
+cta_box_template: |
+  <div class="cta-box">
+    <h3>{cta_title}</h3>
+    <p>{cta_description}</p>
+    <a href="{affiliate_link}" class="btn btn-primary" target="_blank" rel="noopener">
+      {cta_button_text}
+    </a>
+  </div>
+
+# デフォルトCTA設定
+default_cta:
+  title: "補助金申請をサポートします"
+  description: "補助金申請には専門知識が必要です。認定支援機関の税理士に無料相談してみませんか？"
+  button_text: "無料で税理士を探す →"
+  affiliate_link: "[AFFILIATE_LINK_PLACEHOLDER]"
+
+# ページ全体テンプレート
+page_template: |
+  <div class="subsidy-page">
+
+    {status_badge}
+
+    {amount_card}
+
+    <div class="intro-section">
+      <p>{intro_text}</p>
+    </div>
+
+    {spec_table}
+
+    <div class="points-section">
+      <h2>この補助金のポイント</h2>
+      <p>{points_text}</p>
+    </div>
+
+    <div class="recommendation-section">
+      <h2>こんな企業におすすめ</h2>
+      <p>{recommendation_text}</p>
+    </div>
+
+    {requirements_list}
+
+    {cta_box}
+
+    <div class="meta-info">
+      <p class="source-info">情報元: {source_org}</p>
+      <p class="update-info">最終更新: {last_updated}</p>
+      <p class="external-link">
+        <a href="{original_url}" target="_blank" rel="noopener">
+          公式サイトで詳細を確認 →
+        </a>
+      </p>
+    </div>
+
+  </div>
+
+# WordPress投稿タイトルテンプレート
+post_title_template: "{name}【{region}】"
+
+# スタイル定義（WordPress用CSS）
+styles: |
+  .subsidy-page {
+    max-width: 800px;
+    margin: 0 auto;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+  }
+
+  .status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+
+  .status-success {
+    background-color: #d4edda;
+    color: #155724;
+  }
+
+  .status-secondary {
+    background-color: #e2e3e5;
+    color: #383d41;
+  }
+
+  .status-info {
+    background-color: #cce5ff;
+    color: #004085;
+  }
+
+  .status-warning {
+    background-color: #fff3cd;
+    color: #856404;
+  }
+
+  .amount-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 24px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+
+  .amount-label {
+    font-size: 14px;
+    opacity: 0.9;
+    margin-bottom: 8px;
+  }
+
+  .amount-value {
+    font-size: 32px;
+    font-weight: bold;
+  }
+
+  .amount-unit {
+    font-size: 18px;
+    margin-left: 4px;
+  }
+
+  .rate-info {
+    margin-top: 12px;
+    font-size: 16px;
+  }
+
+  .intro-section {
+    margin-bottom: 24px;
+    padding: 16px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+  }
+
+  .spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 24px;
+  }
+
+  .spec-table th,
+  .spec-table td {
+    padding: 12px;
+    border: 1px solid #dee2e6;
+    text-align: left;
+  }
+
+  .spec-table th {
+    background-color: #f8f9fa;
+    width: 30%;
+    font-weight: 600;
+  }
+
+  .points-section,
+  .recommendation-section {
+    margin-bottom: 24px;
+  }
+
+  .points-section h2,
+  .recommendation-section h2,
+  .requirements-section h2 {
+    font-size: 20px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #667eea;
+  }
+
+  .requirements-section {
+    margin-bottom: 24px;
+  }
+
+  .requirements-list {
+    padding-left: 20px;
+  }
+
+  .requirements-list li {
+    margin-bottom: 8px;
+  }
+
+  .cta-box {
+    background-color: #fff5f5;
+    border: 2px solid #fc8181;
+    padding: 24px;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .cta-box h3 {
+    color: #c53030;
+    margin-bottom: 12px;
+  }
+
+  .cta-box p {
+    margin-bottom: 16px;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.2s;
+  }
+
+  .btn-primary {
+    background-color: #c53030;
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background-color: #9b2c2c;
+  }
+
+  .meta-info {
+    font-size: 14px;
+    color: #6c757d;
+    border-top: 1px solid #dee2e6;
+    padding-top: 16px;
+  }
+
+  .meta-info p {
+    margin-bottom: 8px;
+  }
+
+  .external-link a {
+    color: #667eea;
+    text-decoration: none;
+  }
+
+  .external-link a:hover {
+    text-decoration: underline;
+  }
